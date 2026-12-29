@@ -1,0 +1,202 @@
+body {
+  margin: 0;
+  background: #000;
+}
+
+/* ===== المشهد الثابت ===== */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  direction: rtl;
+  color: #fff;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transform: translateZ(0);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ===== الاسم ===== */
+.hero-content {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero-subtitle {
+  margin: 0.5rem 0 0;
+  letter-spacing: 0.4em;
+  font-size: clamp(0.8rem, 2vw, 1.1rem);
+  color: #d4af37;
+}
+
+/* ===== مشهد الخدمات ===== */
+.scene-services {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 7rem 1.5rem 2rem;
+  will-change: transform, opacity;
+}
+
+.services-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+}
+
+.services-header h2 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  color: #d4af37;
+  margin: 0 0 0.75rem;
+}
+
+.services-header p {
+  color: #eee;
+  line-height: 1.8;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.service-card {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+  transform: translateZ(0);
+}
+
+.service-title {
+  color: #d4af37;
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+}
+
+.service-desc {
+  color: #f2f2f2;
+  line-height: 1.7;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ===== مشهد الحجز ===== */
+.scene-booking {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  text-align: center;
+  padding: 1.5rem;
+  will-change: transform, opacity;
+}
+
+.scene-booking h2 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: #fff;
+  margin: 0;
+}
+
+.booking-btn {
+  padding: 0.9rem 2.5rem;
+  background: #d4af37;
+  color: #1a1a1a;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+/* ===== الموبايل ===== */
+@media (max-width: 640px) {
+  .stage {
+    height: 100vh;
+    height: 100dvh; /* يمنع قص الشاشة في متصفحات الموبايل */
+  }
+
+  .scene-services {
+    justify-content: flex-start;
+    padding: 5.5rem 1rem 1.5rem;
+  }
+
+  .services-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .services-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .services-header p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .service-card {
+    padding: 0.75rem;
+  }
+
+  /* الكارت الخامس ياخد العرض كله عشان ما يفضلش وحيد في السطر */
+  .service-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .service-title {
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .service-desc {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+}

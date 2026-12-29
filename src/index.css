@@ -1,0 +1,333 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;600&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #c9a24a;
+  --gold-light: #ead39a;
+  --ink: #1d1510;
+  --cream: #fbf6ec;
+  --wine: #4a1620;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: var(--cream);
+}
+
+.page {
+  direction: rtl;
+  font-family: "Amiri", serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ===== الهيرو ===== */
+.scroll-wrapper {
+  height: 400vh;
+  position: relative;
+}
+
+.sticky-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+}
+
+.bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.75)),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6));
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  text-align: center;
+  color: var(--cream);
+  transition: opacity 0.2s linear;
+}
+
+.hero-text h1 {
+  font-family: "Cormorant Garamond", "Amiri", serif;
+  font-size: clamp(3rem, 9vw, 7rem);
+  color: var(--gold-light);
+  margin: 0.2rem 0;
+  letter-spacing: 2px;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+  animation: fadeUp 1.4s ease both;
+}
+
+.hero-text p {
+  font-size: clamp(1rem, 2.2vw, 1.5rem);
+  opacity: 0.9;
+  animation: fadeUp 1.4s 0.3s ease both;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  animation: fadeUp 1s ease both;
+}
+.eyebrow.dark {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.scroll-hint {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  animation: bounce 1.8s infinite;
+}
+
+/* ===== الإحصائيات ===== */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 4rem 1.5rem;
+  background: var(--wine);
+  color: var(--cream);
+  text-align: center;
+}
+
+.stat-n {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--gold-light);
+  font-weight: 600;
+}
+.stat-t {
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+
+/* ===== الخدمات ===== */
+.services-section {
+  padding: 6rem 1.5rem 5rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 10% 10%, #f3e7cf 0%, transparent 40%),
+    var(--cream);
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin: 0.8rem 0 0.5rem;
+  color: var(--ink);
+}
+
+.divider {
+  display: block;
+  width: 90px;
+  height: 2px;
+  margin: 1rem auto 3rem;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 1s ease 0.3s;
+}
+.section-head.in .divider,
+.section-head .divider {
+  transform: scaleX(1);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid rgba(201, 162, 74, 0.45);
+  border-radius: 18px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 10px 30px rgba(74, 22, 32, 0.08);
+  transition:
+    opacity 0.8s ease,
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(74, 22, 32, 0.18);
+  border-color: var(--gold);
+}
+
+.card-icon {
+  font-size: 2.4rem;
+  margin-bottom: 0.8rem;
+}
+.card h3 {
+  font-size: 1.3rem;
+  color: var(--wine);
+  margin: 0.4rem 0;
+}
+.card p {
+  margin: 0;
+  line-height: 1.8;
+  color: #5a4a3a;
+}
+
+/* ===== قسم عن القاعة ===== */
+.about {
+  padding: 6rem 1.5rem;
+  text-align: center;
+  background:
+    linear-gradient(rgba(29, 21, 16, 0.75), rgba(29, 21, 16, 0.75)),
+    url("/videos/hall.mp4") center / cover fixed;
+  color: var(--cream);
+}
+.about h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--gold-light);
+  margin: 0 0 1rem;
+}
+.about-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.about p {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  opacity: 0.9;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.9rem 2.4rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(201, 162, 74, 0.4);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(201, 162, 74, 0.55);
+}
+
+/* ===== الفوتر ===== */
+.footer {
+  padding: 4rem 1.5rem 2rem;
+  text-align: center;
+  background: var(--ink);
+  color: var(--cream);
+}
+.footer h2 {
+  color: var(--gold-light);
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
+.footer-small {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  opacity: 0.5;
+}
+
+/* ===== انميشن الظهور ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+/* الكروت ليها transition خاص، فنخليها تتحرك بالـ reveal بس */
+.card.reveal.in:hover {
+  transform: translateY(-8px);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* ===== الموبايل ===== */
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .about {
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
