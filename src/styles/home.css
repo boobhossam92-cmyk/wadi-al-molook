@@ -200,3 +200,36 @@ body {
     line-height: 1.5;
   }
 }
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 2.6rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+  }
+
+  .hero-content {
+    padding: 0 1rem;
+  }
+}
+/* ===== الحالة الابتدائية (عشان ما يظهرش أي شيء قبل الحركة) ===== */
+.hero-title {
+  clip-path: inset(0 0 0 100%);
+}
+
+.hero-subtitle {
+  opacity: 0;
+}
+
+.scene-services,
+.scene-booking {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.service-card {
+  opacity: 0;
+  visibility: hidden;
+}

@@ -10,11 +10,13 @@ gsap.registerPlugin(ScrollTrigger);
 const services = [
   {
     title: "قاعات الأفراح",
-    description: "قاعات مجهزة لاستقبال المناسبات والأفراح، بسعة تصل إلى 500 شخص.",
+    description:
+      "قاعات مجهزة لاستقبال المناسبات والأفراح، بسعة تصل إلى 500 شخص.",
   },
   {
     title: "البوفيه",
-    description: "تجهيز وتقديم الطعام للضيوف، مع خيارات متنوعة تناسب كل مناسبة.",
+    description:
+      "تجهيز وتقديم الطعام للضيوف، مع خيارات متنوعة تناسب كل مناسبة.",
   },
   {
     title: "جلسات التصوير",
@@ -40,76 +42,121 @@ export default function Home() {
 
     video.pause();
 
-    // نحمّل الفيديو كله قبل ما نبدأ عشان نعرف مدته
+    // iOS بيسمح بالتحكم في الفيديو بعد أول لمسة للشاشة
+    const unlockVideo = () => {
+      video
+        .play()
+        .then(() => video.pause())
+        .catch(() => {});
+    };
+    document.addEventListener("touchstart", unlockVideo, { once: true });
+
+    const proxy = { t: 0 };
+
+    // نعمل seek بس لما الـ seek اللي قبله يخلص، عشان الموبايل ما يعلقش
+    const setVideoTime = () => {
+      if (!video.duration || Number.isNaN(video.duration)) return;
+      if (video.seeking) return;
+      const target = proxy.t * video.duration;
+      if (Math.abs(video.currentTime - target) < 0.05) return;
+      video.currentTime = target;
+    };
+
+    video.addEventListener("loadeddata", setVideoTime);
+    video.addEventListener("seeked", setVideoTime);
     const onMetaLoaded = () => ScrollTrigger.refresh();
     video.addEventListener("loadedmetadata", onMetaLoaded);
 
-    const ctx = gsap.context(() => {
-      // حالة البداية
-      gsap.set(".hero-subtitle", { autoAlpha: 0 });
-      gsap.set(".hero-title", { clipPath: "inset(0 0 0 100%)" });
-      gsap.set(".scene-services", { autoAlpha: 0 });
-      gsap.set(".scene-booking", { autoAlpha: 0 });
-      gsap.set(".service-card", { autoAlpha: 0, y: 120 });
+    const mm = gsap.matchMedia();
 
-      // proxy بيتحرك من 0 لـ 1، وبيتربط بتوقيت الفيديو
-      const proxy = { t: 0 };
-      const setVideoTime = () => {
-        if (video.duration && !Number.isNaN(video.duration)) {
-          video.currentTime = proxy.t * video.duration;
-        }
-      };
+    mm.add(
+      {
+        isDesktop: "(min-width: 641px)",
+        isMobile: "(max-width: 640px)",
+      },
+      (context) => {
+        const { isMobile } = context.conditions;
 
-      const tl = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: {
-          trigger: stageRef.current,
-          start: "top top",
-          end: "+=400%",
-          scrub: 0.6,
-          pin: true,
-          anticipatePin: 1,
-        },
-      });
+        // قيم الحركة بتختلف حسب حجم الشاشة
+        const moveX = isMobile ? "0vw" : "-30vw";
+        const moveY = isMobile ? "-26vh" : "-36vh";
+        const endScale = isMobile ? 0.6 : 0.5;
 
-      tl
-        // 1) الاسم يتكتب من اليمين
-        .to(".hero-title", { clipPath: "inset(0 0 0 0)", duration: 2 })
-        .to(".hero-subtitle", { autoAlpha: 1, duration: 0.6 }, "-=0.2")
-        .to({}, { duration: 0.6 })
+        gsap.set(".hero-subtitle", { autoAlpha: 0 });
+        gsap.set(".hero-title", { clipPath: "inset(0 0 0 100%)" });
+        gsap.set(".scene-services", { autoAlpha: 0 });
+        gsap.set(".scene-booking", { autoAlpha: 0 });
+        gsap.set(".service-card", { autoAlpha: 0, y: 120 });
 
-        // 2) الاسم يتشد لفوق ولليسار، والتعتيم يزيد
-        .to(".hero-content", { x: "-30vw", y: "-36vh", scale: 0.5, duration: 2 })
-        .to(".hero-overlay", { opacity: 0.6, duration: 2 }, "<")
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: stageRef.current,
+            start: "top top",
+            end: "+=400%",
+            scrub: 0.6,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
 
-        // 3) الخدمات تطلع من الفيديو
-        .to(".scene-services", { autoAlpha: 1, duration: 0.5 })
-        .to(
-          ".service-card",
-          { autoAlpha: 1, y: 0, stagger: 0.25, duration: 2, ease: "power2.out" },
-          "<0.2"
-        )
-        .to({}, { duration: 1 })
+        tl
+          // 1) الاسم يتكتب من اليمين
+          .to(".hero-title", { clipPath: "inset(0 0 0 0)", duration: 2 })
+          .to(".hero-subtitle", { autoAlpha: 1, duration: 0.6 }, "-=0.2")
+          .to({}, { duration: 0.6 })
 
-        // 4) الخدمات تختفي والحجز يظهر
-        .to(".scene-services", { autoAlpha: 0, y: -80, duration: 1.5 })
-        .fromTo(
-          ".scene-booking",
-          { autoAlpha: 0, y: 80 },
-          { autoAlpha: 1, y: 0, duration: 1.5 },
-          "<"
+          // 2) الاسم يتشد لفوق (ولليسار على الكمبيوتر)، والتعتيم يزيد
+          .to(".hero-content", {
+            x: moveX,
+            y: moveY,
+            scale: endScale,
+            duration: 2,
+          })
+          .to(".hero-overlay", { opacity: 0.6, duration: 2 }, "<")
+
+          // 3) الخدمات تطلع من الفيديو
+          .to(".scene-services", { autoAlpha: 1, duration: 0.5 })
+          .to(
+            ".service-card",
+            {
+              autoAlpha: 1,
+              y: 0,
+              stagger: 0.25,
+              duration: 2,
+              ease: "power2.out",
+            },
+            "<0.2",
+          )
+          .to({}, { duration: 3 })
+
+          // 4) الخدمات تختفي والحجز يظهر
+          .to(".scene-services", { autoAlpha: 0, y: -80, duration: 1.5 })
+          .fromTo(
+            ".scene-booking",
+            { autoAlpha: 0, y: 80 },
+            { autoAlpha: 1, y: 0, duration: 1.5 },
+            "<",
+          );
+
+        // الفيديو كله بيتوزع على طول مدة الـ Scroll
+        tl.to(
+          proxy,
+          { t: 1, duration: tl.duration(), onUpdate: setVideoTime },
+          0,
         );
 
-      // الفيديو كله بيتوزع على طول مدة الـ Scroll
-      tl.to(proxy, { t: 1, duration: tl.duration(), onUpdate: setVideoTime }, 0);
-
-      video.addEventListener("loadeddata", setVideoTime);
-      setVideoTime();
-    }, stageRef);
+        setVideoTime();
+      },
+    );
 
     return () => {
+      document.removeEventListener("touchstart", unlockVideo);
+      video.removeEventListener("loadeddata", setVideoTime);
+      video.removeEventListener("seeked", setVideoTime);
       video.removeEventListener("loadedmetadata", onMetaLoaded);
-      ctx.revert();
+      mm.revert();
     };
   }, []);
 
@@ -126,19 +173,17 @@ export default function Home() {
         />
         <div className="hero-overlay" />
 
-        {/* مشهد الاسم */}
         <div className="hero-content">
           <h1 className="hero-title">وادي الملوك</h1>
           <p className="hero-subtitle">WADI AL MOLOOK</p>
         </div>
 
-        {/* مشهد الخدمات */}
         <div className="scene-services">
           <header className="services-header">
             <h2>نصنع لكم ليلة لا تُنسى</h2>
             <p>
-              نقدم لكم تجربة متكاملة لتنظيم ليلة زفاف استثنائية، مع الاهتمام بأدق
-              التفاصيل لتصبح مناسبتكم ذكرى لا تُنسى.
+              نقدم لكم تجربة متكاملة لتنظيم ليلة زفاف استثنائية، مع الاهتمام
+              بأدق التفاصيل لتصبح مناسبتكم ذكرى لا تُنسى.
             </p>
           </header>
 
@@ -152,7 +197,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* مشهد الحجز */}
         <div className="scene-booking">
           <h2>اجعل ليلتك القادمة ذكرى لا تُنسى</h2>
           <Link to="/booking" className="booking-btn">
